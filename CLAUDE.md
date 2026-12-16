@@ -65,7 +65,8 @@ dotnet build src/Serilog.Sinks.Telegram.Alternative.sln -c Release
 dotnet test src/Serilog.Sinks.Telegram.Alternative.sln
 ```
 
-- The library multi-targets `net10.0;net11.0`, the test project is `net10.0` only. Nothing in the
+- The library multi-targets `net10.0;net11.0`, the test project is `net11.0` only, keep it on the
+  newest framework the library targets. Nothing in the
   code is platform specific. A target framework is dropped from this list once Microsoft stops
   supporting it, `net9.0` went out in version 1.6.1.0 and `net8.0` in version 1.7.0.0 for that
   reason. `net10.0` (LTS) and `net11.0` (STS) are both supported until November 2028. Building
@@ -98,8 +99,8 @@ dotnet test src/Serilog.Sinks.Telegram.Alternative.sln
     and `TelegramChatId`, post to a real chat and assert nothing, they are eyeball tests. Without
     those variables the sink options constructor throws and the tests fail. Do not add to this
     class and never present a run of it as evidence that anything works.
-- **Never assert that several log events end up in one batch.** `PeriodicBatchingSink` decides that
-  by timing, so a test that logs three events and expects one request fails in maybe one run out of
+- **Never assert that several log events end up in one batch.** The `BatchingSink` of Serilog decides
+  that by timing, so a test that logs three events and expects one request fails in maybe one run out of
   four. Everything about batch behaviour hands the batch to `TelegramSink.EmitBatchAsync` directly,
   only single events go through a logger. `TelegramSink` and its `EmitBatchAsync` are public, which
   is what makes that possible.

@@ -111,13 +111,12 @@ public static class LoggerConfigurationTelegramExtensions
             throw new ArgumentNullException(nameof(telegramSinkOptions.BotToken), "The Telegram bot token is null.");
         }
 
-        var batchingOptions = new PeriodicBatchingSinkOptions()
+        var batchingOptions = new BatchingOptions()
         {
             BatchSizeLimit = telegramSinkOptions.BatchSizeLimit,
-            Period = telegramSinkOptions.Period
+            BufferingTimeLimit = telegramSinkOptions.Period
         };
 
-        var batchingSink = new PeriodicBatchingSink(new TelegramSink(telegramSinkOptions), batchingOptions);
-        return loggerSinkConfiguration.Sink(batchingSink, restrictedToMinimumLevel);
+        return loggerSinkConfiguration.Sink(new TelegramSink(telegramSinkOptions), batchingOptions, restrictedToMinimumLevel);
     }
 }
