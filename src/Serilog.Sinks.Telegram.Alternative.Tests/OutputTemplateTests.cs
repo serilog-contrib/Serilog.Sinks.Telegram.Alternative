@@ -194,4 +194,34 @@ public class OutputTemplateTests
         StringAssert.Contains(text, "Type: <code>InvalidOperationException</code>");
         StringAssert.Contains(text, "Stack Trace");
     }
+
+    /// <summary>
+    /// Checks whether a property that is used directly in the output template is escaped exactly once. It used to
+    /// reach the message unescaped.
+    /// </summary>
+    [TestMethod]
+    public void APropertyInTheTemplateIsEscapedExactlyOnce()
+    {
+        var text = Render("{User:l}", logger => logger.ForContext("User", "<b> & co").Information("A message"));
+
+        Assert.AreEqual("&lt;b&gt; &amp; co", text);
+    }
+
+    /// <summary>
+    /// Checks whether a property that is used directly in the output template keeps its markup when custom HTML
+    /// formatting is allowed.
+    /// </summary>
+    [TestMethod]
+    public void APropertyInTheTemplateKeepsItsMarkupWithCustomHtmlFormatting()
+    {
+        using var api = new TelegramApiMock();
+        var options = TestDataProvider.CreateOptions(api, useCustomHtmlFormatting: true, outputTemplate: "{User:l}");
+
+        using (var logger = new LoggerConfiguration().WriteTo.Telegram(options).CreateLogger())
+        {
+            logger.ForContext("User", "<b>John</b>").Information("A message");
+        }
+
+        Assert.AreEqual("<b>John</b>", api.LastRequest.Text);
+    }
 }

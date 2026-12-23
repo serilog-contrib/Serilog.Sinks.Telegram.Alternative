@@ -60,7 +60,7 @@ internal class OutputTemplateRenderer
                             renderActions.Add(new TimestampRenderer(propertyToken).Render);
                             break;
                         default:
-                            renderActions.Add(new DefaultPropertyRenderer(propertyToken).Render);
+                            renderActions.Add((e, w) => RenderEscapedProperty(propertyToken, e, w, options));
                             break;
                     }
 
@@ -69,6 +69,21 @@ internal class OutputTemplateRenderer
         }
 
         this.renderActions = renderActions.ToArray();
+    }
+
+    /// <summary>
+    /// Renders a property and escapes the result. The default property renderer itself writes unescaped, because
+    /// the message renderer uses it as well and escapes the whole message afterwards.
+    /// </summary>
+    /// <param name="propertyToken">The property token.</param>
+    /// <param name="logEvent">The log event.</param>
+    /// <param name="output">The output.</param>
+    /// <param name="options">The options.</param>
+    private static void RenderEscapedProperty(PropertyToken propertyToken, ExtendedLogEvent logEvent, TextWriter output, TelegramSinkOptions options)
+    {
+        using var writer = new StringWriter(new StringBuilder());
+        new DefaultPropertyRenderer(propertyToken).Render(logEvent, writer);
+        output.Write(HtmlEscaper.Escape(options, writer.ToString()));
     }
 
     /// <summary>

@@ -90,7 +90,7 @@ dotnet test src/Serilog.Sinks.Telegram.Alternative.sln
   `src/Serilog.Sinks.Telegram.Alternative/bin/Release`. Building is harmless, pushing is not, see
   Releasing.
 - The test project holds two kinds of tests and they behave very differently:
-  - `TelegramClientTests`, `TelegramSinkTests` and `OutputTemplateTests` run offline, 34 tests
+  - `TelegramClientTests`, `TelegramSinkTests` and `OutputTemplateTests` run offline, 36 tests
     in total. `TelegramApiMock` answers every url through `RichardSzalay.MockHttp` and records the
     requests, `RecordedRequest` decodes the JSON payload, `TestDataProvider` builds the options and
     the log events. New tests belong here, run them with
