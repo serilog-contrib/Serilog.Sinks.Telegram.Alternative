@@ -28,7 +28,7 @@ The project can be found on [nuget](https://www.nuget.org/packages/Serilog.Sinks
 |outputTemplate|A custom output template following the Serilog standard. Check https://github.com/serilog/serilog/wiki/Formatting-Output.|`"[{Timestamp:HH:mm:ss} {Level:u3}] {Message:lj}{NewLine}{Exception}"`|`null`|
 |customHtmlFormatter|A custom HTML format function which you can set in addition to `useCustomHtmlFormatting`. See https://github.com/serilog-contrib/Serilog.Sinks.Telegram.Alternative/issues/26.|`(s) => return s.Replace("<", "&lt;").Replace(">", "&gt;").Replace("&", "&amp;").Replace("&amp;lt;tg-spoiler&amp;gt;", "<tg-spoiler>").Replace("&amp;lt;/tg-spoiler&amp;gt;", "</tg-spoiler>");`|`null`|
 |topicId|The Telegram topic id.|`12345`|`null`|
-|useCompactExceptionFormat|An option to write the exception message only once, without the additional bold line above it. Saves space, messages above 4096 characters are not sent. (Available in versions after 1.7.0.0.)|`true`|`false`|
+|useCompactExceptionFormat|An option to write the exception message only once, without the additional bold line above it. Saves space, messages above 4096 characters are not sent. (Added in version 1.8.0.0.)|`true`|`false`|
 
 ## Configuration via JSON options
 

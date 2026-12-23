@@ -16,7 +16,7 @@
         <RepositoryUrl>https://github.com/serilog-contrib/Serilog.Sinks.Telegram.Alternative</RepositoryUrl>
         <PackageIcon>Icon.png</PackageIcon>
         <RepositoryType>Github</RepositoryType>
-        <PackageReleaseNotes>Version 1.7.0.0 (2026-11-23): Removed support for Net8.0 (Out of support since 2026-11-10), added support for Net11.0, updated NuGet packages.</PackageReleaseNotes>
+        <PackageReleaseNotes>Version 1.8.0.0 (2026-12-23): Added the option `useCompactExceptionFormat` to write the exception message without the additional bold line (See https://github.com/serilog-contrib/Serilog.Sinks.Telegram.Alternative/issues/39), fixed the missing HTML escaping of properties used directly in the `outputTemplate` option, replaced `Serilog.Sinks.PeriodicBatching` with the batching of Serilog (Breaking change: `TelegramSink.EmitBatchAsync` takes an `IReadOnlyCollection`), updated NuGet packages. Code compiled against an older version needs to be rebuilt.</PackageReleaseNotes>
         <PackageLicenseExpression>MIT</PackageLicenseExpression>
         <LangVersion>latest</LangVersion>
         <Nullable>enable</Nullable>

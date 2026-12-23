@@ -1,6 +1,7 @@
 Change history
 --------------
 
+* **Version 1.8.0.0 (2026-12-23)** : Added the option `useCompactExceptionFormat` to write the exception message without the additional bold line (See https://github.com/serilog-contrib/Serilog.Sinks.Telegram.Alternative/issues/39), fixed the missing HTML escaping of properties used directly in the `outputTemplate` option, replaced `Serilog.Sinks.PeriodicBatching` with the batching of Serilog (Breaking change: `TelegramSink.EmitBatchAsync` takes an `IReadOnlyCollection`), updated NuGet packages. Code compiled against an older version needs to be rebuilt.
 * **Version 1.7.0.0 (2026-11-23)** : Removed support for Net8.0 (Out of support since 2026-11-10), added support for Net11.0, updated NuGet packages.
 * **Version 1.6.1.0 (2026-08-17)** : Removed support for Net9.0 (Out of support since 2026-05-12), hardened the package upload script so that it no longer echoes the NuGet API key.
 * **Version 1.6.0.0 (2026-08-17)** : Added support for Net10.0, updated NuGet packages, removed the `failureCallback` option and the obsolete `System.Net.Http` reference, fixed the HTML escaping (A `<` arrived as the literal text `&lt;`), fixed the token order of the `outputTemplate` option (`Hello {Name}!` arrived as `Hello !"World"`), fixed the parameter name of the `ArgumentNullException` for a missing HTTP client, added offline tests.
