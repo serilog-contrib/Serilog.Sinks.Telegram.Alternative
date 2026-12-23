@@ -45,6 +45,7 @@ public static class LoggerConfigurationTelegramExtensions
     ///    This will only be considered if <see cref="TelegramSinkOptions.UseCustomHtmlFormatting"/> is set to true.
     /// </param>
     /// <param name="topicId">The Telegram topic id.</param>
+    /// <param name="useCompactExceptionFormat">A value indicating whether the exception message is written only once, without the additional bold line above it.</param>
     /// <returns>Instance of <see cref="LoggerConfiguration"/> object.</returns>
     public static LoggerConfiguration Telegram(
         this LoggerSinkConfiguration loggerSinkConfiguration,
@@ -62,7 +63,8 @@ public static class LoggerConfigurationTelegramExtensions
         string? botApiUrl = null,
         string? outputTemplate = null,
         Func<string, string>? customHtmlFormatter = null,
-        int? topicId = null)
+        int? topicId = null,
+        bool useCompactExceptionFormat = false)
     {
         var telegramSinkOptions = new TelegramSinkOptions(
             botToken,
@@ -79,7 +81,8 @@ public static class LoggerConfigurationTelegramExtensions
             botApiUrl,
             outputTemplate,
             customHtmlFormatter: customHtmlFormatter,
-            topicId: topicId);
+            topicId: topicId,
+            useCompactExceptionFormat: useCompactExceptionFormat);
         return loggerSinkConfiguration.Telegram(telegramSinkOptions, restrictedToMinimumLevel);
     }
 

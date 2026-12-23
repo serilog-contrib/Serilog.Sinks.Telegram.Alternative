@@ -24,6 +24,7 @@ Serilog.Sinks.Telegram.Alternative is a library to save logging information from
 
 ## Basic usage
 Check out the how to use file [here](https://github.com/serilog-contrib/Serilog.Sinks.Telegram.Alternative/blob/master/HowToUse.md).
+It lists all configuration options, for example `useCompactExceptionFormat` for shorter exception messages.
 
 ## Install
 ```bash

@@ -53,6 +53,7 @@ internal static class TestDataProvider
     /// <param name="outputTemplate">The output template.</param>
     /// <param name="customHtmlFormatter">The custom HTML formatter.</param>
     /// <param name="topicId">The Telegram topic id.</param>
+    /// <param name="useCompactExceptionFormat">A value indicating whether the exception message is written only once, without the additional bold line above it.</param>
     /// <returns>The <see cref="TelegramSinkOptions"/> for the test.</returns>
     internal static TelegramSinkOptions CreateOptions(
         TelegramApiMock api,
@@ -63,7 +64,8 @@ internal static class TestDataProvider
         bool useCustomHtmlFormatting = false,
         string? outputTemplate = null,
         Func<string, string>? customHtmlFormatter = null,
-        int? topicId = null)
+        int? topicId = null,
+        bool useCompactExceptionFormat = false)
     {
         return new TelegramSinkOptions(
             BotToken,
@@ -78,7 +80,8 @@ internal static class TestDataProvider
             useCustomHtmlFormatting: useCustomHtmlFormatting,
             outputTemplate: outputTemplate,
             customHtmlFormatter: customHtmlFormatter,
-            topicId: topicId)
+            topicId: topicId,
+            useCompactExceptionFormat: useCompactExceptionFormat)
         {
             HttpClient = api.Client
         };

@@ -251,4 +251,29 @@ public class TelegramSinkTests
         StringAssert.Contains(text, "Type: <code>InvalidOperationException</code>");
         StringAssert.Contains(text, "Stack Trace");
     }
+
+    /// <summary>
+    /// Checks whether the default layout writes the bold line with the exception message by default and leaves
+    /// only that line out in the compact format.
+    /// </summary>
+    /// <param name="useCompactExceptionFormat">A value indicating whether the compact format is used.</param>
+    [TestMethod]
+    [DataRow(false)]
+    [DataRow(true)]
+    public void TheCompactExceptionFormatOnlyOmitsTheBoldMessage(bool useCompactExceptionFormat)
+    {
+        using var api = new TelegramApiMock();
+        var options = TestDataProvider.CreateOptions(api, useCompactExceptionFormat: useCompactExceptionFormat);
+
+        using (var logger = new LoggerConfiguration().WriteTo.Telegram(options).CreateLogger())
+        {
+            logger.Error(new InvalidOperationException("Boom"), "It went wrong");
+        }
+
+        var text = api.LastRequest.Text;
+        Assert.AreEqual(!useCompactExceptionFormat, text.Contains("<strong>Boom</strong>"), $"Unexpected message: '{text}'.");
+        StringAssert.Contains(text, "Message: <code>Boom</code>");
+        StringAssert.Contains(text, "Type: <code>InvalidOperationException</code>");
+        StringAssert.Contains(text, "Stack Trace");
+    }
 }

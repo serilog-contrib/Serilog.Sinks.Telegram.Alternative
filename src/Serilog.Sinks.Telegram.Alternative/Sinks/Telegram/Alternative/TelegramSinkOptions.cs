@@ -47,6 +47,7 @@ public class TelegramSinkOptions
     ///    This will only be considered if <see cref="UseCustomHtmlFormatting"/> is set to true.
     /// </param>
     /// <param name="topicId">The Telegram topic id.</param>
+    /// <param name="useCompactExceptionFormat">A value indicating whether the exception message is written only once, without the additional bold line above it.</param>
     public TelegramSinkOptions(
         string botToken,
         string chatId,
@@ -62,7 +63,8 @@ public class TelegramSinkOptions
         string? botApiUrl = null,
         string? outputTemplate = null,
         Func<string, string>? customHtmlFormatter = null,
-        int? topicId = null)
+        int? topicId = null,
+        bool useCompactExceptionFormat = false)
     {
         if (string.IsNullOrWhiteSpace(botToken))
         {
@@ -89,6 +91,7 @@ public class TelegramSinkOptions
 
         this.BotApiUrl = botApiUrl;
         this.OutputTemplate = outputTemplate;
+        this.UseCompactExceptionFormat = useCompactExceptionFormat;
     }
 
     /// <summary>
@@ -175,4 +178,9 @@ public class TelegramSinkOptions
     /// Gets or sets the Telegram topic id.
     /// </summary>
     public int? TopicId { get; set; }
+
+    /// <summary>
+    /// Gets a value indicating whether the exception message is written only once, without the additional bold line above it.
+    /// </summary>
+    public bool UseCompactExceptionFormat { get; }
 }

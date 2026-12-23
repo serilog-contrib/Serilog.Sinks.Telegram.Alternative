@@ -90,7 +90,7 @@ dotnet test src/Serilog.Sinks.Telegram.Alternative.sln
   `src/Serilog.Sinks.Telegram.Alternative/bin/Release`. Building is harmless, pushing is not, see
   Releasing.
 - The test project holds two kinds of tests and they behave very differently:
-  - `TelegramClientTests`, `TelegramSinkTests` and `OutputTemplateTests` run offline, 30 tests
+  - `TelegramClientTests`, `TelegramSinkTests` and `OutputTemplateTests` run offline, 34 tests
     in total. `TelegramApiMock` answers every url through `RichardSzalay.MockHttp` and records the
     requests, `RecordedRequest` decodes the JSON payload, `TestDataProvider` builds the options and
     the log events. New tests belong here, run them with
@@ -158,9 +158,10 @@ Do not silently "clean up" these, they are existing behaviour:
 - **`ExtendedLogEvent` loses the time zone.** Its properties are `DateTimeOffset`, its constructor
   takes `DateTime`, and the sink passes `logEvent.Timestamp.DateTime`. The offset therefore becomes
   the local one of the machine, whatever `dateFormat` says with `zzz`.
-- **The exception message is printed twice**, once as `<strong>` and once as `Message: <code>`,
+- **The exception message is printed twice by default**, once as `<strong>` and once as `Message: <code>`,
   both in `TelegramSink.RenderMessage` and in `ExceptionRenderer`. That is the shipped message
-  layout, users recognise it.
+  layout, users recognise it. `useCompactExceptionFormat` leaves the `<strong>` line out, the default
+  has to stay as it is. See issue 39.
 - **`TelegramSinkOptions.HttpClient` defaults to a fresh `HttpClient` per options object** and is
   never disposed. That is the documented way to plug in a proxy or a mock, see issue 30.
   `TelegramSink.SendMessage` builds a new `TelegramClient` for every single message, but that

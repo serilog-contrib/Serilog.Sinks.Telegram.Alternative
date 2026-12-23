@@ -164,7 +164,15 @@ public class TelegramSink : IBatchedLogEventSink
         var message = HtmlEscaper.Escape(options, extLogEvent.LogEvent.Exception.Message);
         var exceptionType = HtmlEscaper.Escape(options, extLogEvent.LogEvent.Exception.GetType().Name);
 
-        sb.AppendLine($"\n<strong>{message}</strong>\n");
+        if (!options.UseCompactExceptionFormat)
+        {
+            sb.AppendLine($"\n<strong>{message}</strong>\n");
+        }
+        else
+        {
+            sb.AppendLine();
+        }
+
         sb.AppendLine($"Message: <code>{message}</code>");
         sb.AppendLine($"Type: <code>{exceptionType}</code>\n");
 
