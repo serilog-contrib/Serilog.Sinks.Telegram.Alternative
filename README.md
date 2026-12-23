@@ -12,7 +12,7 @@ Serilog.Sinks.Telegram.Alternative is a library to save logging information from
 [![Known Vulnerabilities](https://snyk.io/test/github/serilog-contrib/Serilog.Sinks.Telegram.Alternative/badge.svg)](https://snyk.io/test/github/serilog-contrib/Serilog.Sinks.Telegram.Alternative)
 [![Gitter](https://img.shields.io/matrix/Serilog-Sinks-Telegram_community%3Agitter.im?server_fqdn=matrix.org)](https://matrix.to/#/#Serilog-Sinks-Telegram_community:gitter.im)
 <!-- ALL-CONTRIBUTORS-BADGE:START - Do not remove or modify this section -->
-[![All Contributors](https://img.shields.io/badge/all_contributors-9-orange.svg?style=flat-square)](#contributors-)
+[![All Contributors](https://img.shields.io/badge/all_contributors-11-orange.svg?style=flat-square)](#contributors-)
 <!-- ALL-CONTRIBUTORS-BADGE:END -->
 
 ## Available for
@@ -57,6 +57,8 @@ Thanks goes to these wonderful people ([emoji key](https://allcontributors.org/d
     <tr>
       <td align="center" valign="top" width="14.28%"><a href="https://github.com/Azaferany"><img src="https://avatars.githubusercontent.com/u/63418929?v=4?s=100" width="100px;" alt="Ali Zaferany"/><br /><sub><b>Ali Zaferany</b></sub></a><br /><a href="https://github.com/serilog-contrib/Serilog.Sinks.Telegram.Alternative/commits?author=Azaferany" title="Code">💻</a> <a href="https://github.com/serilog-contrib/Serilog.Sinks.Telegram.Alternative/commits?author=Azaferany" title="Tests">⚠️</a></td>
       <td align="center" valign="top" width="14.28%"><a href="https://forcewake.me/"><img src="https://avatars.githubusercontent.com/u/1325702?v=4?s=100" width="100px;" alt="Pavel Nasovich"/><br /><sub><b>Pavel Nasovich</b></sub></a><br /><a href="https://github.com/serilog-contrib/Serilog.Sinks.Telegram.Alternative/commits?author=forcewake" title="Code">💻</a> <a href="https://github.com/serilog-contrib/Serilog.Sinks.Telegram.Alternative/commits?author=forcewake" title="Tests">⚠️</a></td>
+      <td align="center" valign="top" width="14.28%"><a href="https://github.com/prodigy"><img src="https://avatars.githubusercontent.com/u/344148?v=4?s=100" width="100px;" alt="Sebastian Grunow"/><br /><sub><b>Sebastian Grunow</b></sub></a><br /><a href="https://github.com/serilog-contrib/Serilog.Sinks.Telegram.Alternative/commits?author=prodigy" title="Code">💻</a></td>
+      <td align="center" valign="top" width="14.28%"><a href="https://github.com/devsienko"><img src="https://avatars.githubusercontent.com/u/6839231?v=4?s=100" width="100px;" alt="Daniil"/><br /><sub><b>Daniil</b></sub></a><br /><a href="https://github.com/serilog-contrib/Serilog.Sinks.Telegram.Alternative/commits?author=devsienko" title="Code">💻</a> <a href="https://github.com/serilog-contrib/Serilog.Sinks.Telegram.Alternative/commits?author=devsienko" title="Tests">⚠️</a></td>
     </tr>
   </tbody>
 </table>

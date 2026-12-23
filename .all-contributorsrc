@@ -102,6 +102,25 @@
         "code",
         "test"
       ]
+    },
+    {
+      "login": "prodigy",
+      "name": "Sebastian Grunow",
+      "avatar_url": "https://avatars.githubusercontent.com/u/344148?v=4",
+      "profile": "https://github.com/prodigy",
+      "contributions": [
+        "code"
+      ]
+    },
+    {
+      "login": "devsienko",
+      "name": "Daniil",
+      "avatar_url": "https://avatars.githubusercontent.com/u/6839231?v=4",
+      "profile": "https://github.com/devsienko",
+      "contributions": [
+        "code",
+        "test"
+      ]
     }
   ],
   "contributorsPerLine": 7,
